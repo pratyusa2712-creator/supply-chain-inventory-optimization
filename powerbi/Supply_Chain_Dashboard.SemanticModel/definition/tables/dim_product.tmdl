@@ -1,0 +1,154 @@
+/// Products sold Jan 2015 - Sep 2017 (REAL), with ABC/XYZ class, demand class and estimated unit cost.
+table dim_product
+	lineageTag: a76f1b58-39ac-560d-ac8c-e85072ce5370
+
+	column product_card_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 922b018d-b8b9-50de-b2c1-fa999a39ad81
+		summarizeBy: none
+		sourceColumn: product_card_id
+
+		annotation SummarizationSetBy = User
+
+	column product_name
+		dataType: string
+		lineageTag: 25ae7407-3264-518e-aacc-9ee08f76a6bf
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = User
+
+	column department_name
+		dataType: string
+		lineageTag: 4ce1d2bb-d12d-5585-9d50-23e157a94c7b
+		summarizeBy: none
+		sourceColumn: department_name
+
+		annotation SummarizationSetBy = User
+
+	column category_name
+		dataType: string
+		lineageTag: 08381a85-7b5f-5460-bcf4-66bc86436748
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = User
+
+	column selling_price
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 153b94a6-1e4e-5400-a85e-6e9c12fa2fa9
+		summarizeBy: none
+		sourceColumn: selling_price
+
+		annotation SummarizationSetBy = User
+
+	column unit_cost
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: dfccb3d7-231a-54a9-933f-319a7b4163d9
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = User
+
+	column supplier_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 388e83d6-4e9c-5c85-9e5c-94c4610a5fd6
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = User
+
+	column supplier_name
+		dataType: string
+		lineageTag: 3b9aebb7-1a0e-5c5b-abc2-bd0869320481
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = User
+
+	column abc_class
+		dataType: string
+		lineageTag: a2788eb1-44f8-5223-bdfb-e5034e386cb5
+		summarizeBy: none
+		sourceColumn: abc_class
+
+		annotation SummarizationSetBy = User
+
+	column xyz_class
+		dataType: string
+		lineageTag: 4b2246d7-c091-5384-940f-dbbfdc539f19
+		summarizeBy: none
+		sourceColumn: xyz_class
+
+		annotation SummarizationSetBy = User
+
+	column abc_xyz
+		dataType: string
+		lineageTag: 173c1e41-ba5b-5256-a308-d6f1defd7458
+		summarizeBy: none
+		sourceColumn: abc_xyz
+
+		annotation SummarizationSetBy = User
+
+	column reliable_history
+		dataType: string
+		lineageTag: 8b6e3a7b-45cd-5e72-b0f7-5497c32a5f42
+		summarizeBy: none
+		sourceColumn: reliable_history
+
+		annotation SummarizationSetBy = User
+
+	column months_active
+		dataType: int64
+		formatString: 0
+		lineageTag: d3f84892-4b6e-5c54-80c4-2076be9eda85
+		summarizeBy: none
+		sourceColumn: months_active
+
+		annotation SummarizationSetBy = User
+
+	column annual_consumption_value
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 02815a87-c4a1-5b29-b806-9d300f5a4871
+		summarizeBy: sum
+		sourceColumn: annual_consumption_value
+
+		annotation SummarizationSetBy = User
+
+	column demand_cv
+		dataType: double
+		formatString: 0.00
+		lineageTag: fb24fbb3-b0f2-5530-882c-aff4a339d01c
+		summarizeBy: none
+		sourceColumn: demand_cv
+
+		annotation SummarizationSetBy = User
+
+	column demand_class
+		dataType: string
+		lineageTag: 37f14382-86b7-590e-a137-923086357495
+		summarizeBy: none
+		sourceColumn: demand_class
+
+		annotation SummarizationSetBy = User
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"product_card_id", Int64.Type}, {"product_name", type text}, {"department_name", type text}, {"category_name", type text}, {"selling_price", Currency.Type}, {"unit_cost", Currency.Type}, {"supplier_id", Int64.Type}, {"supplier_name", type text}, {"abc_class", type text}, {"xyz_class", type text}, {"abc_xyz", type text}, {"reliable_history", type text}, {"months_active", Int64.Type}, {"annual_consumption_value", type number}, {"demand_cv", type number}, {"demand_class", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

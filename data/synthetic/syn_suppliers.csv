@@ -1,0 +1,7 @@
+supplier_id,supplier_name,country,quoted_lead_time_days,on_time_probability,mean_delay_if_late,short_ship_probability
+1,Supplier 01,USA,14,0.92,3,0.03
+2,Supplier 02,Mexico,21,0.7,6,0.08
+3,Supplier 03,China,10,0.85,4,0.05
+4,Supplier 04,Vietnam,28,0.6,9,0.15
+5,Supplier 05,India,7,0.95,2,0.0
+6,Supplier 06,Germany,18,0.8,5,0.1

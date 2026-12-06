@@ -1,0 +1,18 @@
+/// What-if parameter: demand growth 0% - 50%.
+table 'Demand Growth'
+	lineageTag: 39dd66f7-2af3-5c60-9526-0ba15baac6f4
+
+	column 'Demand Growth'
+		formatString: 0%
+		lineageTag: 37d2e673-8038-55b1-8985-fe5223becf57
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Demand Growth' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.5, 0.05)
+
+	annotation PBI_Id = 5f35c831688d5cf786a55b37737042a8
+

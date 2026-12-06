@@ -1,0 +1,18 @@
+/// What-if parameter: extra supplier delay 0 - 15 days.
+table 'Supplier Delay'
+	lineageTag: 6fba7b9a-1971-5f68-aa08-ae7ad5cdc92e
+
+	column 'Extra Delay Days'
+		formatString: 0
+		lineageTag: 3381869b-ab2a-5ebd-bf3b-ca1f6015e65e
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Supplier Delay' = calculated
+		mode: import
+		source = GENERATESERIES(0, 15, 1)
+
+	annotation PBI_Id = c08ae8a5dcc65278aa598d6a5c42e5e8
+

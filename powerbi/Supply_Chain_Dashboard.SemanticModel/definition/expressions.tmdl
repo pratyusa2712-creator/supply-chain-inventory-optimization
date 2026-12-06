@@ -1,0 +1,6 @@
+/// Folder holding the CSV files exported by sql/12_powerbi_exports.sql. Change it if the project moves.
+expression DataFolder = "C:\Supply_Chain_Inventory_Optimization\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: e320e405-1014-5da4-8c51-639a37892ffc
+
+	annotation PBI_ResultType = Text
+

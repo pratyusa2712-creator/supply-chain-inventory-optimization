@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "05f017115d155971888d",
+  "position": {
+    "x": 16,
+    "y": 42,
+    "z": 1000,
+    "height": 34,
+    "width": 836,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Drill through from any product. Sales = REAL; stock and policy = SIMULATED / ESTIMATES.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#C00000",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

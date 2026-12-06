@@ -1,0 +1,101 @@
+﻿product_card_id,product_name,department_name,category_name,selling_price,estimated_unit_cost,supplier_id
+19,Nike Men's Fingertrap Max Training Shoe,Fitness,Soccer,124.99,104.33,5
+24,Elevation Training Mask 2.0,Fitness,Soccer,79.99,57.84,5
+35,adidas Brazuca 2014 Official Match Ball,Fitness,Baseball & Softball,159.99,119.11,5
+37,adidas Kids' F5 Messi FG Soccer Cleat,Fitness,Baseball & Softball,34.99,28.01,5
+44,adidas Men's F10 Messi TRX FG Soccer Cleat,Fitness,Baseball & Softball,59.99,44.76,5
+58,Diamondback Boys' Insight 24 Performance Hybr,Fitness,Basketball,299.99,205.64,5
+60,SOLE E25 Elliptical,Fitness,Basketball,999.99,958.45,5
+61,Diamondback Girls' Clarity 24 Hybrid Bike 201,Fitness,Basketball,299.99,254.52,5
+78,Nike Kids' Grade School KD VI Basketball Shoe,Fitness,Lacrosse,99.99,80.18,5
+93,Under Armour Men's Tech II T-Shirt,Fitness,Lacrosse,24.99,19.55,5
+116,Nike Men's Comfort 2 Slide,Fitness,Tennis & Racquet,44.99,34.19,5
+127,Stiga Master Series ST3100 Competition Indoor,Fitness,Hockey,329.99,251.17,5
+134,Nike Women's Legend V-Neck T-Shirt,Fitness,Hockey,25.0,19.03,5
+135,Nike Dri-FIT Crew Sock 6 Pack,Fitness,Hockey,22.0,17.32,5
+172,Nike Women's Tempo Shorts,Footwear,Cardio Equipment,30.0,23.36,2
+191,Nike Men's Free 5.0+ Running Shoe,Footwear,Cardio Equipment,99.99,79.59,2
+203,GoPro HERO3+ Black Edition Camera,Footwear,Strength Training,399.99,354.88,2
+208,SOLE E35 Elliptical,Footwear,Strength Training,1999.99,1825.0,2
+216,Yakima DoubleDown Ace Hitch Mount 4-Bike Rack,Footwear,Strength Training,189.0,152.93,2
+226,Bowflex SelectTech 1090 Dumbbells,Footwear,Fitness Accessories,599.99,398.11,2
+235,Under Armour Hustle Storm Medium Duffle Bag,Footwear,Fitness Accessories,34.99,26.38,2
+249,Under Armour Women's Micro G Skulpt Running S,Footwear,Boxing & MMA,54.97,44.34,2
+251,Brooks Women's Ghost 6 Running Shoe,Footwear,Boxing & MMA,89.99,68.13,2
+258,Nike Women's Free 5.0 TR FIT PRT 4 Training S,Footwear,Boxing & MMA,94.99,77.1,2
+273,Under Armour Kids' Mercenary Slide,Footwear,Electronics,27.99,22.29,2
+276,Under Armour Women's Ignite Slide,Footwear,Electronics,31.99,24.75,2
+278,Under Armour Men's Compression EV SL Slide,Footwear,Electronics,44.99,35.83,2
+282,Under Armour Women's Ignite PIP VI Slide,Footwear,Electronics,31.99,26.64,2
+295,Fitbit The One Wireless Activity & Sleep Trac,Outdoors,Kids' Golf Clubs,99.95,78.64,6
+303,Garmin Forerunner 910XT GPS Watch,Outdoors,Kids' Golf Clubs,399.99,345.57,6
+305,Mio ALPHA Heart Rate Monitor/Sport Watch,Outdoors,Kids' Golf Clubs,199.0,160.19,6
+306,Polar FT4 Heart Rate Monitor,Outdoors,Kids' Golf Clubs,89.99,65.18,6
+311,Polar Loop Activity Tracker,Outdoors,Kids' Golf Clubs,109.95,93.1,6
+359,Nike Men's Free TR 5.0 TB Training Shoe,Footwear,As Seen on  TV!,99.99,82.76,2
+364,Total Gym 1400,Apparel,Cleats,299.99,246.32,1
+365,Perfect Fitness Perfect Rip Deck,Apparel,Cleats,59.99,47.21,1
+403,Nike Men's CJ Elite 2 TD Football Cleat,Apparel,Men's Footwear,129.99,102.86,1
+502,Nike Men's Dri-FIT Victory Golf Polo,Golf,Women's Apparel,50.0,39.39,3
+564,Nike Men's Deutschland Weltmeister Winners Bl,Golf,Girls' Apparel,30.0,23.74,3
+565,adidas Youth Germany Black/Red Away Match Soc,Golf,Girls' Apparel,70.0,54.84,3
+567,adidas Men's Germany Black Crest Away Tee,Golf,Girls' Apparel,25.0,19.29,3
+572,TYR Boys' Team Digi Jammer,Golf,Girls' Apparel,39.99,30.81,3
+607,Garmin Approach S3 Golf GPS Watch,Outdoors,Trade-In,249.99,195.08,6
+625,Nike Men's Kobe IX Elite Low Basketball Shoe,Golf,Shop By Sport,199.99,164.34,3
+627,Under Armour Girls' Toddler Spine Surge Runni,Golf,Shop By Sport,39.99,31.94,3
+642,Columbia Men's PFG Anchor Tough T-Shirt,Golf,Shop By Sport,30.0,24.49,3
+646,Merrell Women's Grassbow Sport Hiking Shoe,Outdoors,Men's Golf Clubs,99.99,81.38,6
+647,Merrell Women's Siren Mid Waterproof Hiking B,Outdoors,Men's Golf Clubs,134.99,103.16,6
+652,Merrell Women's Grassbow Sport Waterproof Hik,Outdoors,Men's Golf Clubs,129.99,102.69,6
+666,Merrell Men's All Out Flash Trail Running Sho,Outdoors,Men's Golf Clubs,109.99,81.98,6
+671,Cleveland Golf Collegiate My Custom Wedge 588,Outdoors,Women's Golf Clubs,209.99,170.36,6
+677,TaylorMade White Smoke IN-12 Putter,Outdoors,Women's Golf Clubs,99.99,76.08,6
+691,MDGolf Pittsburgh Penguins Putter,Outdoors,Women's Golf Clubs,79.99,58.39,6
+703,Top Flite Women's 2014 XL Hybrid,Outdoors,Golf Apparel,19.99,15.85,6
+705,Cleveland Golf Women's 588 RTX CB Satin Chrom,Outdoors,Golf Apparel,119.99,103.01,6
+715,TaylorMade Women's RBZ SL Rescue,Outdoors,Golf Apparel,129.99,97.63,6
+724,LIJA Women's Mid-Length Panel Golf Shorts,Outdoors,Golf Shoes,100.0,76.53,6
+725,LIJA Women's Button Golf Dress,Outdoors,Golf Shoes,108.0,81.66,6
+728,LIJA Women's Eyelet Sleeveless Golf Polo,Outdoors,Golf Shoes,65.0,51.26,6
+730,LIJA Women's Argyle Golf Polo,Outdoors,Golf Shoes,80.0,63.68,6
+743,Ogio Race Golf Shoes,Outdoors,Golf Bags & Carts,169.99,124.49,6
+768,Titleist Club Glove Travel Cover,Outdoors,Golf Gloves,299.99,229.95,6
+771,Clicgear Rovic Cooler Bag,Outdoors,Golf Gloves,39.99,32.47,6
+773,Titleist Small Wheeled Travel Cover,Outdoors,Golf Gloves,249.99,195.81,6
+775,Clicgear 8.0 Shoe Brush,Outdoors,Golf Gloves,9.99,8.02,6
+777,Bag Boy M330 Push Cart,Outdoors,Golf Gloves,79.99,57.49,6
+778,Bag Boy Beverage Holder,Outdoors,Golf Gloves,24.99,18.61,6
+786,TaylorMade 2014 Purelite Stand Bag,Outdoors,Golf Gloves,179.99,140.57,6
+792,Hirzl Men's Hybrid Golf Glove,Outdoors,Golf Balls,14.99,12.15,6
+793,Hirzl Women's Hybrid Golf Glove,Outdoors,Golf Balls,14.99,12.29,6
+797,Hirzl Women's Soffft Flex Golf Glove,Outdoors,Golf Balls,17.99,14.75,6
+804,Glove It Women's Imperial Golf Glove,Outdoors,Golf Balls,19.99,15.78,6
+810,Glove It Women's Mod Oval Golf Glove,Outdoors,Golf Balls,19.99,15.0,6
+818,Titleist Pro V1x Golf Balls,Outdoors,Electronics,47.99,39.1,6
+821,Titleist Pro V1 High Numbers Personalized Gol,Outdoors,Electronics,51.99,39.16,6
+822,Titleist Pro V1x High Numbers Golf Balls,Outdoors,Electronics,47.99,37.43,6
+823,Titleist Pro V1x High Numbers Personalized Go,Outdoors,Electronics,51.99,39.78,6
+825,Bridgestone e6 Straight Distance NFL Tennesse,Outdoors,Electronics,31.99,25.83,6
+828,Bridgestone e6 Straight Distance NFL San Dieg,Outdoors,Electronics,31.99,26.49,6
+835,Bridgestone e6 Straight Distance NFL Carolina,Outdoors,Electronics,31.99,24.92,6
+845,Garmin Approach S4 Golf GPS Watch,Outdoors,Kids' Golf Clubs,299.99,238.8,6
+858,GolfBuddy VT3 GPS Watch,Outdoors,Kids' Golf Clubs,199.99,169.27,6
+860,Bushnell Pro X7 Jolt Slope Rangefinder,Outdoors,Kids' Golf Clubs,599.99,481.76,6
+885,Team Golf St. Louis Cardinals Putter Grip,Outdoors,Accessories,24.99,19.69,6
+886,Team Golf San Francisco Giants Putter Grip,Outdoors,Accessories,24.99,19.23,6
+893,Team Golf Pittsburgh Steelers Putter Grip,Outdoors,Accessories,24.99,18.89,6
+897,Team Golf New England Patriots Putter Grip,Outdoors,Accessories,24.99,19.27,6
+905,Team Golf Texas Longhorns Putter Grip,Outdoors,Accessories,24.99,18.95,6
+906,Team Golf Tennessee Volunteers Putter Grip,Outdoors,Accessories,24.99,19.77,6
+917,Glove It Women's Mod Oval 3-Zip Carry All Gol,Outdoors,Trade-In,21.99,17.26,6
+924,Glove It Urban Brick Golf Towel,Outdoors,Trade-In,15.99,12.64,6
+926,Glove It Imperial Golf Towel,Outdoors,Trade-In,15.99,12.64,6
+957,Diamondback Women's Serene Classic Comfort Bi,Fan Shop,Camping & Hiking,299.98,238.39,4
+977,ENO Atlas Hammock Straps,Fan Shop,Hunting & Shooting,29.99,24.65,4
+981,The North Face Women's Recon Backpack,Fan Shop,Hunting & Shooting,99.0,72.91,4
+982,insta-bed Neverflat Air Mattress,Fan Shop,Hunting & Shooting,149.99,115.12,4
+1004,Field & Stream Sportsman 16 Gun Fire Safe,Fan Shop,Fishing,399.98,315.35,4
+1014,O'Brien Men's Neoprene Life Vest,Fan Shop,Indoor/Outdoor Games,49.98,39.46,4
+1059,Pelican Maverick 100X Kayak,Fan Shop,Water Sports,349.99,286.39,4
+1073,Pelican Sunstream 100 Kayak,Fan Shop,Water Sports,199.99,158.95,4

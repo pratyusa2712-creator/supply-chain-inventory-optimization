@@ -1,0 +1,4 @@
+﻿warehouse_id,warehouse_name,location,customers_served
+1,Puerto Rico DC,"San Juan, Puerto Rico",Puerto Rico
+2,US East DC,"Atlanta, USA",Northeast and Southeast US states
+3,US West & Central DC,"Dallas, USA","Midwest, South Central, Mountain and Pacific US states"

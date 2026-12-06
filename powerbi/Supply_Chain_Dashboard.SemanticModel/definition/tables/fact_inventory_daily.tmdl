@@ -1,0 +1,119 @@
+/// SYNTHETIC daily stock per product x warehouse, driven by REAL demand.
+table fact_inventory_daily
+	lineageTag: 7ddd08f9-b92f-5433-a0a6-b23162f5a140
+
+	column snapshot_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: f8e84889-229a-5bd5-b2e9-1a5b7fd61e9d
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_card_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1734a31-a04d-55f0-93f0-696c0a8cf1cb
+		summarizeBy: none
+		sourceColumn: product_card_id
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87e9b79a-f122-50b2-8a34-a1c228c29265
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = User
+
+	column opening_stock
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 05487bdd-f688-5a42-8e4a-3dfcb3d32a2e
+		summarizeBy: sum
+		sourceColumn: opening_stock
+
+		annotation SummarizationSetBy = User
+
+	column received_units
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b60dd29b-b245-5d0a-9c25-1172271ac934
+		summarizeBy: sum
+		sourceColumn: received_units
+
+		annotation SummarizationSetBy = User
+
+	column demand_units
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a185e438-7a3c-5059-8f54-51e36ef8eb72
+		summarizeBy: sum
+		sourceColumn: demand_units
+
+		annotation SummarizationSetBy = User
+
+	column fulfilled_units
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 65d2bda4-c5ab-5a22-bdc0-85c549ce48ab
+		summarizeBy: sum
+		sourceColumn: fulfilled_units
+
+		annotation SummarizationSetBy = User
+
+	column lost_units
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a840432c-2990-5f2f-a070-8e87aa044fd6
+		summarizeBy: sum
+		sourceColumn: lost_units
+
+		annotation SummarizationSetBy = User
+
+	column closing_stock
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: d5c6bde0-67d8-539c-9785-b215e5013988
+		summarizeBy: sum
+		sourceColumn: closing_stock
+
+		annotation SummarizationSetBy = User
+
+	column on_order_units
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 9db97006-302a-5a4d-b704-2b8157cd0e45
+		summarizeBy: sum
+		sourceColumn: on_order_units
+
+		annotation SummarizationSetBy = User
+
+	partition fact_inventory_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_inventory_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"snapshot_date", type date}, {"product_card_id", Int64.Type}, {"warehouse_id", Int64.Type}, {"opening_stock", Int64.Type}, {"received_units", Int64.Type}, {"demand_units", Int64.Type}, {"fulfilled_units", Int64.Type}, {"lost_units", Int64.Type}, {"closing_stock", Int64.Type}, {"on_order_units", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

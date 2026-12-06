@@ -1,0 +1,117 @@
+/// REAL order lines (valid orders, Jan 2015 - Sep 2017).
+table fact_sales
+	lineageTag: ca514930-54eb-5cf5-a8b4-f9b7a301340a
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd07b5bd-e1ac-568e-b9c7-c90aa02949c0
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = User
+
+	column order_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85c4dd31-a84b-561c-8a6f-66cf679e36a5
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 92297b96-b460-5f24-9e1d-897a64387d70
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_card_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e989a7b-3e44-5549-be8f-e158eea208ee
+		summarizeBy: none
+		sourceColumn: product_card_id
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7023cd32-f705-503b-8e6a-4b71b8275def
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = User
+
+	column market
+		dataType: string
+		lineageTag: 3545a298-0d16-5037-b817-5f81ccda15e6
+		summarizeBy: none
+		sourceColumn: market
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 2b737427-3d1b-52f6-be86-69784be4cb94
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column net_sales
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 8ccd68d4-b7e4-5026-83de-a4e0fbd6200d
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = User
+
+	column cost_of_sales
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 8eee4ee9-975e-53bd-aa84-de7890f1b214
+		summarizeBy: sum
+		sourceColumn: cost_of_sales
+
+		annotation SummarizationSetBy = User
+
+	column profit
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 89790cb7-acd3-5591-9ae6-467062a3814c
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = User
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"order_item_id", Int64.Type}, {"order_id", Int64.Type}, {"order_date", type date}, {"product_card_id", Int64.Type}, {"warehouse_id", Int64.Type}, {"market", type text}, {"quantity", Int64.Type}, {"net_sales", Currency.Type}, {"cost_of_sales", Currency.Type}, {"profit", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

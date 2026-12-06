@@ -1,0 +1,27 @@
+/// Rows for the current-vs-proposed comparison chart.
+table 'Comparison Metric'
+	lineageTag: ed1245e7-1947-599a-ab21-6007a8458820
+
+	column Metric
+		lineageTag: 24c6ed0c-a5eb-5fce-8d2d-9da12a56c755
+		summarizeBy: none
+		sourceColumn: [Metric]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = User
+
+	column Sort
+		isHidden
+		formatString: 0
+		lineageTag: 2e3253b1-6e8b-58ca-be0a-8799b745dcde
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Comparison Metric' = calculated
+		mode: import
+		source = DATATABLE("Metric", STRING, "Sort", INTEGER, {{"Avg inventory value", 1}, {"Annual holding + ordering cost", 2}})
+
+	annotation PBI_Id = 4b48fe6f0fd1581c8e4b90ef0b6c9cb8
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "18f819592c4b56609597",
+  "position": {
+    "x": 16,
+    "y": 42,
+    "z": 1000,
+    "height": 34,
+    "width": 836,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "ABC/XYZ and demand classes use REAL demand.  Stock positions, turnover, days of inventory and stockouts are SIMULATED.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#C00000",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

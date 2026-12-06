@@ -1,0 +1,19 @@
+# Raw DataCo files (about 95 MB each): download from Mendeley Data, see README
+data/raw/
+
+# Created by notebooks/02_data_preprocessing.ipynb (75 MB)
+data/processed/dataco_mysql_ready.csv
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+
+# Power BI local cache and user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Office lock files and OS files
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

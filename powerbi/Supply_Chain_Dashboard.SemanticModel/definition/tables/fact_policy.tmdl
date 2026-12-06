@@ -1,0 +1,256 @@
+/// Replenishment policy per product x warehouse on 2017-09-30 (SYNTHETIC stock; ESTIMATED policy).
+table fact_policy
+	lineageTag: 5ed79d2c-ecdd-5774-8748-4a4968516f4b
+
+	column product_card_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 95401c8d-3b0e-5312-8cd0-38091f6c9f96
+		summarizeBy: none
+		sourceColumn: product_card_id
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f39abdd-cbbb-5d58-bbea-d16ee9eaad15
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = User
+
+	column supplier_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0701b619-692d-5bbd-ae4e-db496481b951
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = User
+
+	column avg_daily_demand
+		dataType: double
+		isHidden
+		formatString: #,0.000
+		lineageTag: a65deb52-2eeb-510e-b15d-098610b3e606
+		summarizeBy: none
+		sourceColumn: avg_daily_demand
+
+		annotation SummarizationSetBy = User
+
+	column std_daily_demand
+		dataType: double
+		isHidden
+		formatString: #,0.000
+		lineageTag: 4b64c0d6-df2b-5fdf-a6a3-5005978e2819
+		summarizeBy: none
+		sourceColumn: std_daily_demand
+
+		annotation SummarizationSetBy = User
+
+	column avg_lead_time_days
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 3d2c8067-4fef-5453-bcb8-b0f1de0857ad
+		summarizeBy: none
+		sourceColumn: avg_lead_time_days
+
+		annotation SummarizationSetBy = User
+
+	column std_lead_time_days
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 717433db-415a-5de7-a4ac-cd7c464fe686
+		summarizeBy: none
+		sourceColumn: std_lead_time_days
+
+		annotation SummarizationSetBy = User
+
+	column safety_stock
+		dataType: int64
+		formatString: #,0
+		lineageTag: b08c7157-846b-58a3-8ac5-1cea15adbe31
+		summarizeBy: sum
+		sourceColumn: safety_stock
+
+		annotation SummarizationSetBy = User
+
+	column reorder_point
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8080a788-9596-5ef5-bba9-e3a526eea3b0
+		summarizeBy: sum
+		sourceColumn: reorder_point
+
+		annotation SummarizationSetBy = User
+
+	column eoq
+		dataType: int64
+		formatString: #,0
+		lineageTag: 57d93fc8-9b9c-57fa-9997-a59c8ad43381
+		summarizeBy: sum
+		sourceColumn: eoq
+
+		annotation SummarizationSetBy = User
+
+	column stock_on_hand
+		dataType: int64
+		formatString: #,0
+		lineageTag: 503ca794-37d7-5c18-8a2e-8e2095b75b3a
+		summarizeBy: sum
+		sourceColumn: stock_on_hand
+
+		annotation SummarizationSetBy = User
+
+	column on_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 71740bcc-4128-52a9-a601-8e6b692c6074
+		summarizeBy: sum
+		sourceColumn: on_order
+
+		annotation SummarizationSetBy = User
+
+	column inventory_position
+		dataType: int64
+		formatString: #,0
+		lineageTag: 48ba223f-5fca-5bca-8a97-bddd30567883
+		summarizeBy: sum
+		sourceColumn: inventory_position
+
+		annotation SummarizationSetBy = User
+
+	column days_of_cover
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d718c296-cc20-557a-9b28-c72359146e6b
+		summarizeBy: none
+		sourceColumn: days_of_cover
+
+		annotation SummarizationSetBy = User
+
+	column replenishment_priority
+		dataType: string
+		lineageTag: f869a212-7239-5cc2-9166-83b87e84454a
+		summarizeBy: none
+		sourceColumn: replenishment_priority
+
+		annotation SummarizationSetBy = User
+
+	column suggested_order_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3eb8f778-a064-5653-becd-399f66b70f08
+		summarizeBy: sum
+		sourceColumn: suggested_order_qty
+
+		annotation SummarizationSetBy = User
+
+	column current_avg_inventory
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 62cd32cd-7de2-55df-a0dd-bdb522fdc612
+		summarizeBy: sum
+		sourceColumn: current_avg_inventory
+
+		annotation SummarizationSetBy = User
+
+	column proposed_avg_inventory
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 391c645c-1cb9-5e1a-97cd-86916add29bd
+		summarizeBy: sum
+		sourceColumn: proposed_avg_inventory
+
+		annotation SummarizationSetBy = User
+
+	column current_fill_rate
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: bf8fe64a-c3ce-5ad1-b975-fbb2ad8ca5ff
+		summarizeBy: none
+		sourceColumn: current_fill_rate
+
+		annotation SummarizationSetBy = User
+
+	column proposed_fill_rate
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 856f0e19-ed68-5d40-af77-fcad434b81f1
+		summarizeBy: none
+		sourceColumn: proposed_fill_rate
+
+		annotation SummarizationSetBy = User
+
+	column current_annual_cost
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: f1095d15-ee1e-53a5-930b-b7cebc461188
+		summarizeBy: sum
+		sourceColumn: current_annual_cost
+
+		annotation SummarizationSetBy = User
+
+	column proposed_annual_cost
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: b64f333e-70af-513d-8548-acc13c37cb06
+		summarizeBy: sum
+		sourceColumn: proposed_annual_cost
+
+		annotation SummarizationSetBy = User
+
+	column demand_units_180d
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a8729f9f-1cce-588f-9f9b-b717a1ba10f1
+		summarizeBy: sum
+		sourceColumn: demand_units_180d
+
+		annotation SummarizationSetBy = User
+
+	column fulfilled_units_180d
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: afc55c2c-b89b-5308-8986-e9087860e4be
+		summarizeBy: sum
+		sourceColumn: fulfilled_units_180d
+
+		annotation SummarizationSetBy = User
+
+	column priority_short
+		dataType: string
+		lineageTag: 74bdc0ea-1d51-548b-aa8b-ed8d073de1fd
+		summarizeBy: none
+		sourceColumn: priority_short
+
+		annotation SummarizationSetBy = User
+
+	partition fact_policy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_policy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"product_card_id", Int64.Type}, {"warehouse_id", Int64.Type}, {"supplier_id", Int64.Type}, {"avg_daily_demand", type number}, {"std_daily_demand", type number}, {"avg_lead_time_days", type number}, {"std_lead_time_days", type number}, {"safety_stock", Int64.Type}, {"reorder_point", Int64.Type}, {"eoq", Int64.Type}, {"stock_on_hand", Int64.Type}, {"on_order", Int64.Type}, {"inventory_position", Int64.Type}, {"days_of_cover", type number}, {"replenishment_priority", type text}, {"suggested_order_qty", Int64.Type}, {"current_avg_inventory", type number}, {"proposed_avg_inventory", type number}, {"current_fill_rate", type number}, {"proposed_fill_rate", type number}, {"current_annual_cost", Currency.Type}, {"proposed_annual_cost", Currency.Type}, {"demand_units_180d", Int64.Type}, {"fulfilled_units_180d", Int64.Type}}, "en-US"),
+				    Added0 = Table.AddColumn(Typed, "priority_short", each {"1 Urgent", "2 Reorder now", "3 OK", "4 Above max", "5 No recent demand", "6 No demand, no stock"}{Number.FromText(Text.Start([replenishment_priority], 1)) - 1}, type text)
+				in
+				    Added0
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,7 @@
+supplier_id,supplier_name,country,quoted_lead_time_days
+1,Supplier 01,USA,14
+2,Supplier 02,Mexico,21
+3,Supplier 03,China,10
+4,Supplier 04,Vietnam,28
+5,Supplier 05,India,7
+6,Supplier 06,Germany,18

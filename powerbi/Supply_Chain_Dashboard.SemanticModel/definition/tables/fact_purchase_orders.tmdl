@@ -1,0 +1,178 @@
+/// SYNTHETIC purchase orders and deliveries.
+table fact_purchase_orders
+	lineageTag: efb5855e-63e5-538c-ae94-29c8ea9d22e0
+
+	column po_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ebe275c-dc05-51cb-98d5-110a1baf5d58
+		summarizeBy: none
+		sourceColumn: po_id
+
+		annotation SummarizationSetBy = User
+
+	column supplier_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f644931-b369-59d5-ac4d-56892940b044
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = User
+
+	column product_card_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1628d94-89fd-5c68-86e0-6eb9fa2ac09e
+		summarizeBy: none
+		sourceColumn: product_card_id
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: caa92f3c-52e5-5499-9f70-2e1f4fdabb01
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e1c2fa72-8807-520d-a286-056e4d130e43
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column promised_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: be69ae23-bc91-58a2-b7bb-e3755eb55283
+		summarizeBy: none
+		sourceColumn: promised_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7e4daca5-4ea1-5dad-9f1f-5a2ca4589c08
+		summarizeBy: none
+		sourceColumn: delivery_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ordered_qty
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 8a51ec73-2509-59ca-b6df-961c6b00a1f1
+		summarizeBy: sum
+		sourceColumn: ordered_qty
+
+		annotation SummarizationSetBy = User
+
+	column received_qty
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: edc96180-97fb-5b5b-aa9f-0dd2557c3b1c
+		summarizeBy: sum
+		sourceColumn: received_qty
+
+		annotation SummarizationSetBy = User
+
+	column unit_cost
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 7d56a62b-859c-5f63-a16f-92f84009e428
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = User
+
+	column po_status
+		dataType: string
+		lineageTag: 495eb040-7825-5f8b-9f07-a5967b37d690
+		summarizeBy: none
+		sourceColumn: po_status
+
+		annotation SummarizationSetBy = User
+
+	column promised_lead_time_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c06149d9-1931-55e6-82c3-d27a1a733309
+		summarizeBy: none
+		sourceColumn: promised_lead_time_days
+
+		annotation SummarizationSetBy = User
+
+	column actual_lead_time_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14057fbb-49c1-5f85-8c0e-48e248af2bff
+		summarizeBy: none
+		sourceColumn: actual_lead_time_days
+
+		annotation SummarizationSetBy = User
+
+	column delay_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c823b2ca-a499-5a36-bfa6-a3e5efb994c1
+		summarizeBy: none
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = User
+
+	column is_on_time
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4643083e-0e0c-5f6d-8408-cd8a4d0e6727
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+		annotation SummarizationSetBy = User
+
+	column is_short_shipped
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 602043a6-b3e9-5f9c-8b71-8729d53a43d2
+		summarizeBy: none
+		sourceColumn: is_short_shipped
+
+		annotation SummarizationSetBy = User
+
+	partition fact_purchase_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_purchase_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"po_id", Int64.Type}, {"supplier_id", Int64.Type}, {"product_card_id", Int64.Type}, {"warehouse_id", Int64.Type}, {"order_date", type date}, {"promised_date", type date}, {"delivery_date", type date}, {"ordered_qty", Int64.Type}, {"received_qty", Int64.Type}, {"unit_cost", Currency.Type}, {"po_status", type text}, {"promised_lead_time_days", Int64.Type}, {"actual_lead_time_days", Int64.Type}, {"delay_days", Int64.Type}, {"is_on_time", Int64.Type}, {"is_short_shipped", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

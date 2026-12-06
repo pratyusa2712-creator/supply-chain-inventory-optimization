@@ -1,0 +1,53 @@
+/// SYNTHETIC suppliers.
+table dim_supplier
+	lineageTag: 1dcba878-75b2-58ac-b0b4-e21db72607e7
+
+	column supplier_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 805ff002-f3a6-5fb1-aa67-e89c9e54f538
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = User
+
+	column supplier_name
+		dataType: string
+		lineageTag: 8bb2985d-6997-50f2-a2fe-5f5342536b2e
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: 9e48701b-4949-5458-821c-d57f323b2dc0
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column quoted_lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: f03d0a31-8b95-5572-9944-394f0914dc53
+		summarizeBy: none
+		sourceColumn: quoted_lead_time_days
+
+		annotation SummarizationSetBy = User
+
+	partition dim_supplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_supplier.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"supplier_id", Int64.Type}, {"supplier_name", type text}, {"country", type text}, {"quoted_lead_time_days", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

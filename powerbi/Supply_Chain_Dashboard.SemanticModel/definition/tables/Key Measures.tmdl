@@ -1,0 +1,701 @@
+/// All DAX measures, grouped in display folders.
+table 'Key Measures'
+	lineageTag: e7621026-4a20-50d2-b17a-36fbb94408ac
+
+	/// Net sales after discount. REAL data.
+	measure Revenue = SUM(fact_sales[net_sales])
+		displayFolder: 1 Sales (real)
+		lineageTag: 6d51f87b-ea66-5515-a2ee-43b1412c340f
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Units sold (demand). REAL data.
+	measure 'Units Sold' = SUM(fact_sales[quantity])
+		displayFolder: 1 Sales (real)
+		lineageTag: 3e80de9a-e39e-587f-8da0-ddd8d757aa4b
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Distinct orders. REAL data.
+	measure Orders = DISTINCTCOUNT(fact_sales[order_id])
+		displayFolder: 1 Sales (real)
+		lineageTag: 334f7896-13c0-5223-8e0e-31c95052eea2
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Net sales minus profit (estimated cost). REAL data.
+	measure 'Cost of Sales' = SUM(fact_sales[cost_of_sales])
+		displayFolder: 1 Sales (real)
+		lineageTag: 6f42b6d4-7dee-5033-8761-ad563cb39e8a
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Revenue in the same period last year (time intelligence).
+	measure 'Revenue PY' = CALCULATE([Revenue], SAMEPERIODLASTYEAR(dim_date[date]))
+		displayFolder: 1 Sales (real)
+		lineageTag: feb97240-4d8a-5a5b-bc1f-f9a3b26cebea
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Year-over-year revenue change.
+	measure 'Revenue YoY %' = DIVIDE([Revenue] - [Revenue PY], [Revenue PY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Sales (real)
+		lineageTag: f136f96e-a221-5732-bdbc-a856a8d5f8e0
+
+	/// Year-to-date revenue.
+	measure 'Revenue YTD' = TOTALYTD([Revenue], dim_date[date])
+		displayFolder: 1 Sales (real)
+		lineageTag: 120606bf-4798-5f1a-9bc9-e037db4f5071
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Average monthly units over the last 3 months.
+	measure 'Units Sold 3M Rolling Avg' =
+			VAR LastDay = MAX(dim_date[date])
+			VAR Period = DATESINPERIOD(dim_date[date], LastDay, -3, MONTH)
+			VAR Units = CALCULATE([Units Sold], REMOVEFILTERS(dim_date), Period)
+			VAR MonthsInPeriod = CALCULATE(DISTINCTCOUNT(dim_date[month_label]), REMOVEFILTERS(dim_date), Period)
+			RETURN
+			    DIVIDE(Units, MonthsInPeriod)
+		displayFolder: 1 Sales (real)
+		lineageTag: b77a00e5-aab5-5003-a26e-dbaa4e7db8ca
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Number of products.
+	measure Products = DISTINCTCOUNT(dim_product[product_card_id])
+		displayFolder: 1 Sales (real)
+		lineageTag: 18095de1-383a-5dc1-a74c-b55ddc14ae3a
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Stock on hand x estimated unit cost on the last day in the selected period.
+	measure 'Inventory Value' =
+			VAR LastDay = MAX(fact_inventory_daily[snapshot_date])
+			RETURN
+			    CALCULATE(
+			        SUMX(fact_inventory_daily, fact_inventory_daily[closing_stock] * RELATED(dim_product[unit_cost])),
+			        dim_date[date] = LastDay
+			    )
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: 29b8b2d5-f64e-518e-a8b1-07f5025e19c2
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// SIMULATED - synthetic procurement layer. Units on hand on the last day in the selected period.
+	measure 'Inventory Units' =
+			VAR LastDay = MAX(fact_inventory_daily[snapshot_date])
+			RETURN
+			    CALCULATE(SUM(fact_inventory_daily[closing_stock]), dim_date[date] = LastDay)
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: c8d9c607-dc4a-5ff0-b5a8-168139c1d656
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Average daily inventory value.
+	measure 'Avg Inventory Value' =
+			AVERAGEX(
+			    VALUES(dim_date[date]),
+			    CALCULATE(SUMX(fact_inventory_daily, fact_inventory_daily[closing_stock] * RELATED(dim_product[unit_cost])))
+			)
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: 8a365e84-18bc-5fbe-88c8-f6f15cbb0d20
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// SIMULATED - synthetic procurement layer. Units shipped from stock x estimated unit cost.
+	measure 'COGS (Inventory)' = SUMX(fact_inventory_daily, fact_inventory_daily[fulfilled_units] * RELATED(dim_product[unit_cost]))
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: 51d5ad30-e685-5330-b393-5564ebc3767c
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// SIMULATED - synthetic procurement layer. Annualised cost of goods sold / average inventory value.
+	measure 'Inventory Turnover' =
+			VAR Days = DISTINCTCOUNT(fact_inventory_daily[snapshot_date])
+			VAR AnnualCOGS = DIVIDE([COGS (Inventory)] * 365, Days)
+			RETURN
+			    DIVIDE(AnnualCOGS, [Avg Inventory Value])
+		formatString: 0.00
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: dbe86c52-75d0-5171-b476-5c13a32110b9
+
+	/// SIMULATED - synthetic procurement layer. 365 / inventory turnover.
+	measure 'Days Inventory Outstanding' = DIVIDE(365, [Inventory Turnover])
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: 2f3e3b77-fc3b-570e-96c5-b98c1366c646
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0.0", v >= 1000, "#\,##0.0", "0.0")
+
+	/// SIMULATED - synthetic procurement layer. Share of real demand met from stock (product availability).
+	measure 'Fill Rate' = DIVIDE(SUM(fact_inventory_daily[fulfilled_units]), SUM(fact_inventory_daily[demand_units]))
+		formatString: 0.0%
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: cfc4cb8b-f2a4-550d-acdc-c053a4b068f6
+
+	/// SIMULATED - synthetic procurement layer. Product x warehouse days with unmet demand.
+	measure 'Stockout Days' = CALCULATE(COUNTROWS(fact_inventory_daily), fact_inventory_daily[lost_units] > 0)
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: eccafd51-84ac-5b10-8e71-25e5ef1e2ed4
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Share of product x warehouse days with a stockout.
+	measure 'Stockout Frequency' = DIVIDE([Stockout Days], COUNTROWS(fact_inventory_daily))
+		formatString: 0.00%
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: 74d2a1e9-5948-5f3d-93bd-a88167fc1c3a
+
+	/// SIMULATED - synthetic procurement layer. Demand that could not be met from stock.
+	measure 'Lost Units' = SUM(fact_inventory_daily[lost_units])
+		displayFolder: 2 Inventory (simulated)
+		lineageTag: df37e776-5353-512d-8761-909a99ffd315
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Purchase orders placed.
+	measure 'Purchase Orders' = COUNTROWS(fact_purchase_orders)
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 7c4e104a-4687-5a34-9e93-37c3e6c59b67
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. 
+	measure 'Delivered POs' = CALCULATE([Purchase Orders], fact_purchase_orders[po_status] = "Delivered")
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 65e57311-0f9e-5a64-91d6-b693513999ac
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Delivered after the promised date.
+	measure 'Late POs' = CALCULATE([Purchase Orders], fact_purchase_orders[is_on_time] == 0)
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 32806911-e806-5831-9e78-2c964636cd65
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Delivered on or before the promised date.
+	measure 'On-Time Delivery %' = DIVIDE(CALCULATE([Purchase Orders], fact_purchase_orders[is_on_time] == 1), [Delivered POs])
+		formatString: 0.0%
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: def31b2b-e86e-5ba5-9d30-170a830eb317
+
+	/// SIMULATED - synthetic procurement layer. On-time rate by the month the delivery arrived (inactive relationship).
+	measure 'On-Time % by Delivery Date' = CALCULATE([On-Time Delivery %], USERELATIONSHIP(fact_purchase_orders[delivery_date], dim_date[date]))
+		formatString: 0.0%
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 25cff0ab-fda8-5719-959d-3d6768044e95
+
+	/// SIMULATED - synthetic procurement layer. Order date to delivery date.
+	measure 'Avg Lead Time (days)' = AVERAGE(fact_purchase_orders[actual_lead_time_days])
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 20ba963a-b9f1-50d9-bceb-7a4670920d78
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0.0", v >= 1000, "#\,##0.0", "0.0")
+
+	/// SIMULATED - synthetic procurement layer. 
+	measure 'Lead Time Std Dev (days)' = STDEV.S(fact_purchase_orders[actual_lead_time_days])
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 2d84eb89-a012-5ce7-ae85-3b0efe845837
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0.00", v >= 1000, "#\,##0.00", "0.00")
+
+	/// SIMULATED - synthetic procurement layer. Average delay of late purchase orders.
+	measure 'Avg Days Late' = CALCULATE(AVERAGE(fact_purchase_orders[delay_days]), fact_purchase_orders[delay_days] > 0)
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: a540a01c-6e68-5dbf-9b12-8a9e9f3736c5
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0.0", v >= 1000, "#\,##0.0", "0.0")
+
+	/// SIMULATED - synthetic procurement layer. 
+	measure 'Received vs Ordered %' = DIVIDE(SUM(fact_purchase_orders[received_qty]), CALCULATE(SUM(fact_purchase_orders[ordered_qty]), fact_purchase_orders[po_status] = "Delivered"))
+		formatString: 0.0%
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 8998550e-c764-5470-9efe-09f68e46740e
+
+	/// SIMULATED - synthetic procurement layer. 
+	measure 'Short Shipments' = CALCULATE([Purchase Orders], fact_purchase_orders[is_short_shipped] == 1)
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: e9d67a70-5a40-54cb-8636-a46aaa000154
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. 
+	measure 'PO Value' = SUMX(fact_purchase_orders, fact_purchase_orders[ordered_qty] * fact_purchase_orders[unit_cost])
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 0b5db63b-1fda-55b6-9c29-25ca8cacbec2
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Conditional-format colour for on-time delivery.
+	measure 'On-Time Colour' =
+			VAR r = [On-Time Delivery %]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(r), BLANK(), r < 0.75, "#D64550", r < 0.9, "#E6A23C", "#1AAB40")
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 8855d994-9ead-50c7-9135-2e49a3ad7e93
+
+	/// Proposed safety stock at 95% service level (sql/10).
+	measure 'Safety Stock (units)' = SUM(fact_policy[safety_stock])
+		displayFolder: 4 Policy (estimates)
+		lineageTag: f1bff8b4-6b56-5dcd-b956-0791cacecd35
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Proposed reorder point (sql/10).
+	measure 'Reorder Point (units)' = SUM(fact_policy[reorder_point])
+		displayFolder: 4 Policy (estimates)
+		lineageTag: 1382968b-b5ac-5121-85f3-21dd7b85a314
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Economic order quantity (sql/10).
+	measure 'EOQ (units)' = SUM(fact_policy[eoq])
+		displayFolder: 4 Policy (estimates)
+		lineageTag: e35cfd38-7df2-5560-bc18-0562fedc1ac4
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Units on hand on 2017-09-30.
+	measure 'Stock on Hand' = SUM(fact_policy[stock_on_hand])
+		displayFolder: 4 Policy (estimates)
+		lineageTag: 3ac47d93-302e-5fb3-8ca7-fac418f1507e
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Order up to reorder point + EOQ.
+	measure 'Suggested Order Qty' = SUM(fact_policy[suggested_order_qty])
+		displayFolder: 4 Policy (estimates)
+		lineageTag: f4688999-3d6a-5511-b2c2-2b1ce03ea096
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Days the current stock lasts at recent demand.
+	measure 'Stock Coverage (days)' = DIVIDE(SUM(fact_policy[stock_on_hand]), SUM(fact_policy[avg_daily_demand]))
+		displayFolder: 4 Policy (estimates)
+		lineageTag: f613090c-f441-5599-9571-303f46467116
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0.0", v >= 1000, "#\,##0.0", "0.0")
+
+	/// Product x warehouse lines.
+	measure 'Policy Lines' = COUNTROWS(fact_policy)
+		displayFolder: 4 Policy (estimates)
+		lineageTag: 9dc71eac-8b9a-5d30-9aaf-388b984fc192
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Lines below safety stock or reorder point.
+	measure 'Replenishment Alerts' = CALCULATE(COUNTROWS(fact_policy), LEFT(fact_policy[replenishment_priority], 1) IN {"1", "2"})
+		displayFolder: 4 Policy (estimates)
+		lineageTag: 40337811-0d8c-5565-add9-eff900b15ed4
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// SIMULATED - synthetic procurement layer. Stock on hand x estimated unit cost.
+	measure 'Stock Value' = SUMX(fact_policy, fact_policy[stock_on_hand] * RELATED(dim_product[unit_cost]))
+		displayFolder: 4 Policy (estimates)
+		lineageTag: 21f1ff61-1d45-5f8c-b2a0-b831523d3ca3
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// SIMULATED - synthetic procurement layer. Stock with no sales in the last 180 days.
+	measure 'Dead Stock Value' = CALCULATE([Stock Value], LEFT(fact_policy[replenishment_priority], 1) = "5")
+		displayFolder: 4 Policy (estimates)
+		lineageTag: 94e946d9-dcfd-5def-8680-ea967be509d3
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// SIMULATED - synthetic procurement layer. Stock above reorder point + EOQ.
+	measure 'Above Target Max Value' = CALCULATE([Stock Value], LEFT(fact_policy[replenishment_priority], 1) = "4")
+		displayFolder: 4 Policy (estimates)
+		lineageTag: dac954d8-3a1f-5283-af00-a8aa74c97a74
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Conditional-format colour for the replenishment priority.
+	measure 'Priority Colour' =
+			SWITCH(
+			    LEFT(SELECTEDVALUE(fact_policy[replenishment_priority]), 1),
+			    "1", "#F4B6BD", "2", "#FFE3A3", "3", "#C6EFCE", "4", "#CFE2F3", "#E7E6E6"
+			)
+		displayFolder: 4 Policy (estimates)
+		lineageTag: cc9c2885-77ef-5428-b1cf-d0afd959ca79
+
+	/// What-if lever.
+	measure 'Selected Demand Growth' = SELECTEDVALUE('Demand Growth'[Demand Growth], 0)
+		formatString: 0%
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 5191fd94-9128-55d8-a530-78c52fd811a5
+
+	/// What-if lever (days).
+	measure 'Selected Supplier Delay' = SELECTEDVALUE('Supplier Delay'[Extra Delay Days], 0)
+		formatString: 0
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 8e9ad96e-2e31-59fb-988b-81bc9387aefc
+
+	/// Service-level z-score (default 95% = 1.65).
+	measure 'Selected Z' = SELECTEDVALUE('Service Level'[Z], 1.65)
+		formatString: 0.00
+		displayFolder: 5 What-if (estimates)
+		lineageTag: f84fb581-5b61-50f4-ba06-ea8c6707ec1a
+
+	/// ASSUMPTION: cost per purchase order (same as sql/10 and Excel).
+	measure 'Order Cost' = 50
+		displayFolder: 5 What-if (estimates)
+		lineageTag: c5051da9-5e95-5dd8-b38c-50a0aa3e2eef
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// ASSUMPTION: yearly holding cost as % of unit cost.
+	measure 'Holding Cost Rate' = 0.2
+		formatString: 0%
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 1cbd65a1-71db-54ab-9df2-a4e26494298d
+
+	/// G(z), used for the fill-rate estimate.
+	measure 'Unit Normal Loss' =
+			VAR z = [Selected Z]
+			RETURN
+			    NORM.S.DIST(z, FALSE) - z * (1 - NORM.S.DIST(z, TRUE))
+		formatString: 0.0000
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 3061dfbb-1c3a-5139-8e16-788fb1460863
+
+	/// ESTIMATE under the selected what-if levers.
+	measure 'Scenario Safety Stock (units)' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN ss
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: f3edd6ae-3967-5992-9711-832e3111066a
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// ESTIMATE under the selected what-if levers.
+	measure 'Scenario Safety Stock Value' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN ss * cost
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 0e3f80c2-1444-515a-af7e-e8b57fe1316a
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// ESTIMATE under the selected what-if levers.
+	measure 'Scenario Reorder Point (units)' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN rop
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: ed0bbb62-92e5-53bb-beef-59fedd009912
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Lines that need ordering today under the selected levers.
+	measure 'Scenario Lines at or below ROP' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN IF(fact_policy[inventory_position] <= rop, 1, 0)
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 04a65ef7-2a72-5e3d-a03d-4b4ef1ea7188
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// ESTIMATE: (safety stock + EOQ/2) x unit cost.
+	measure 'Scenario Avg Inventory Value' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN (ss + eoq / 2) * cost
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 7370392a-ddcd-5364-b24f-4eb0b996fde4
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// ESTIMATE: holding + ordering cost per year.
+	measure 'Scenario Annual Cost' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN (ss + eoq / 2) * cost * [Holding Cost Rate] + annual / eoq * [Order Cost]
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: b752a5ab-9ca2-5485-8e2a-223f56fde9e0
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Annual demand under the selected growth.
+	measure 'Scenario Demand (units/yr)' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN annual
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 85b088e0-243f-5953-96a3-963deecb4bfa
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// Expected units short per year (ESTIMATE).
+	measure 'Scenario Expected Shortage' =
+			VAR g = [Selected Demand Growth]
+			VAR dl = [Selected Supplier Delay]
+			VAR z = [Selected Z]
+			RETURN
+			    SUMX(
+			        FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"),
+			        VAR d = fact_policy[avg_daily_demand] * (1 + g)
+			        VAR sd = fact_policy[std_daily_demand] * (1 + g)
+			        VAR lt = fact_policy[avg_lead_time_days] + dl
+			        VAR sdL = SQRT(lt * sd ^ 2 + d ^ 2 * fact_policy[std_lead_time_days] ^ 2)
+			        VAR ss = ROUNDUP(z * sdL, 0)
+			        VAR rop = ROUNDUP(d * lt + z * sdL, 0)
+			        VAR annual = d * 365
+			        VAR cost = RELATED(dim_product[unit_cost])
+			        VAR eoq = ROUNDUP(SQRT(2 * annual * [Order Cost] / ([Holding Cost Rate] * cost)), 0)
+			        RETURN annual / eoq * sdL * [Unit Normal Loss]
+			    )
+		displayFolder: 5 What-if (estimates)
+		lineageTag: aaae5501-aa93-5ced-a1c4-342a07fd8aea
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "#\,###\,##0", v >= 1000, "#\,##0", "0")
+
+	/// ESTIMATE using the unit normal loss G(z).
+	measure 'Scenario Fill Rate (est.)' = 1 - DIVIDE([Scenario Expected Shortage], [Scenario Demand (units/yr)])
+		formatString: 0.0%
+		displayFolder: 5 What-if (estimates)
+		lineageTag: f2776507-5418-5360-9c67-25b2280e23f7
+
+	/// SIMULATED - synthetic procurement layer. What the simulated current policy held (last 180 days).
+	measure 'Current Avg Inventory Value' = SUMX(FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"), fact_policy[current_avg_inventory] * RELATED(dim_product[unit_cost]))
+		displayFolder: 5 What-if (estimates)
+		lineageTag: f8a4708a-4b4c-519d-bef6-3fd5dd9c4d49
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// SIMULATED - synthetic procurement layer. Holding + ordering cost of the simulated current policy.
+	measure 'Current Annual Cost' = SUMX(FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"), fact_policy[current_annual_cost])
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 16cdf6b7-c25f-504e-9c41-552a79abdb2d
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// SIMULATED - synthetic procurement layer. Last 180 days.
+	measure 'Current Fill Rate' = DIVIDE(SUMX(FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"), fact_policy[fulfilled_units_180d]), SUMX(FILTER(fact_policy, fact_policy[avg_daily_demand] > 0 && RELATED(dim_product[reliable_history]) = "Yes"), fact_policy[demand_units_180d]))
+		formatString: 0.0%
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 1169ee4d-f3fe-5e53-9499-a801b6ee5547
+
+	/// Proposed vs current (ESTIMATE).
+	measure 'Inventory Value Change %' = DIVIDE([Scenario Avg Inventory Value] - [Current Avg Inventory Value], [Current Avg Inventory Value])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 0167c0d6-513c-510a-bc76-8013db61efa2
+
+	/// Proposed vs current (ESTIMATE).
+	measure 'Annual Cost Change %' = DIVIDE([Scenario Annual Cost] - [Current Annual Cost], [Current Annual Cost])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 13fec3cb-2ed3-50f4-9799-81f1bfab3bee
+
+	/// Current policy value for the selected comparison metric.
+	measure 'Current (comparison)' =
+			SWITCH(
+			    SELECTEDVALUE('Comparison Metric'[Metric]),
+			    "Avg inventory value", [Current Avg Inventory Value],
+			    "Annual holding + ordering cost", [Current Annual Cost]
+			)
+		displayFolder: 5 What-if (estimates)
+		lineageTag: 5ec6ab58-f2f0-5acc-96ac-eca45f397cc2
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Proposed policy value (ESTIMATE) for the selected comparison metric.
+	measure 'Proposed (comparison)' =
+			SWITCH(
+			    SELECTEDVALUE('Comparison Metric'[Metric]),
+			    "Avg inventory value", [Scenario Avg Inventory Value],
+			    "Annual holding + ordering cost", [Scenario Annual Cost]
+			)
+		displayFolder: 5 What-if (estimates)
+		lineageTag: af8db9cc-91d1-5c05-8927-53fe1a119506
+
+		formatStringDefinition = VAR v = ABS(SELECTEDMEASURE()) RETURN SWITCH(TRUE(), v >= 1000000, "\$#\,###\,##0", v >= 1000, "\$#\,##0", "\$0")
+
+	/// Text for cards.
+	measure 'Selected Product ABC-XYZ' = SELECTEDVALUE(dim_product[abc_xyz], "-")
+		displayFolder: 6 Labels
+		lineageTag: ead00096-cad5-5e79-b1b8-e1ac593633f5
+
+	/// Demand class without the bracketed note, so it fits a card.
+	measure 'Selected Product Demand Class' = VAR c = SELECTEDVALUE(dim_product[demand_class], "-") VAR p = SEARCH(" (", c, 1, 0) RETURN IF(p > 0, LEFT(c, p - 1), c)
+		displayFolder: 6 Labels
+		lineageTag: 4e13d461-af2d-5555-a85c-331bf2995c51
+
+	/// Text for cards.
+	measure 'Selected Product Supplier' = SELECTEDVALUE(dim_product[supplier_name], "-")
+		displayFolder: 6 Labels
+		lineageTag: 9daf86d7-32c3-55ba-9850-94271a0f261b
+
+	/// [Revenue] in $ millions, for chart axes.
+	measure 'Revenue (axis)' = DIVIDE([Revenue], 1000000)
+		formatString: \$0.0\M
+		displayFolder: 7 Chart axis helpers
+		lineageTag: 00504a56-6346-50f4-a386-12f2b3f4df73
+
+	/// [Inventory Value] in $ millions, for chart axes.
+	measure 'Inventory Value (axis)' = DIVIDE([Inventory Value], 1000000)
+		formatString: \$0.0\M
+		displayFolder: 7 Chart axis helpers
+		lineageTag: 9ff6f659-6d87-5f67-96d2-041deb4dc01a
+
+	/// [Stock Value] in $ millions, for chart axes.
+	measure 'Stock Value (axis)' = DIVIDE([Stock Value], 1000000)
+		formatString: \$0.0\M
+		displayFolder: 7 Chart axis helpers
+		lineageTag: 0cb26b22-0ffb-5c97-9fc7-e8c3e630e1c8
+
+	/// [Current (comparison)] in $ millions, for chart axes.
+	measure 'Current (comparison) (axis)' = DIVIDE([Current (comparison)], 1000000)
+		formatString: \$0.00\M
+		displayFolder: 7 Chart axis helpers
+		lineageTag: b7711946-d15a-5e15-975f-91d8380b54d2
+
+	/// [Proposed (comparison)] in $ millions, for chart axes.
+	measure 'Proposed (comparison) (axis)' = DIVIDE([Proposed (comparison)], 1000000)
+		formatString: \$0.00\M
+		displayFolder: 7 Chart axis helpers
+		lineageTag: 4e0bebee-9563-5d4e-b9b4-e3e147d3cde4
+
+	/// [Units Sold] formatted for chart axes.
+	measure 'Units Sold (axis)' = [Units Sold]
+		formatString: #,##0
+		displayFolder: 7 Chart axis helpers
+		lineageTag: dd2cd99d-5bac-5359-a45d-66c3b9a92db1
+
+	/// [Units Sold 3M Rolling Avg] formatted for chart axes.
+	measure 'Units Sold 3M Rolling Avg (axis)' = [Units Sold 3M Rolling Avg]
+		formatString: #,##0
+		displayFolder: 7 Chart axis helpers
+		lineageTag: 7abbb2ef-3251-5d3e-8491-969ae4a1bc3f
+
+	/// [Inventory Units] formatted for chart axes.
+	measure 'Inventory Units (axis)' = [Inventory Units]
+		formatString: #,##0
+		displayFolder: 7 Chart axis helpers
+		lineageTag: cfdac937-e892-5129-8efc-6b2d2ec08595
+
+	/// SIMULATED - quoted lead time; the total row shows the average across suppliers.
+	measure 'Quoted Lead Time (days)' = AVERAGE(dim_supplier[quoted_lead_time_days])
+		formatString: 0.0
+		displayFolder: 3 Procurement (simulated)
+		lineageTag: 18a45697-26a5-5647-bdee-7a5e5cd6479a
+
+	column Value
+		isHidden
+		lineageTag: 7e7bf869-30d4-51f0-a430-dc024860479f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = { BLANK() }
+
+	annotation PBI_Id = 52d9e7a4732156f1b7b8feb3ebaa4ba4
+

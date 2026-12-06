@@ -1,0 +1,101 @@
+product_card_id,product_name,department_name,category_name,selling_price,unit_cost,supplier_id,supplier_name,abc_class,xyz_class,abc_xyz,reliable_history,months_active,annual_consumption_value,demand_cv,demand_class
+364,Total Gym 1400,Apparel,Cleats,299.99,246.32,1,Supplier 01,B,X,BX,No,1,106410.24,0.0,5 - New product (< 6 months)
+365,Perfect Fitness Perfect Rip Deck,Apparel,Cleats,59.99,47.21,1,Supplier 01,A,X,AX,Yes,33,1209520.2,0.056,1 - High demand (fast-moving)
+403,Nike Men's CJ Elite 2 TD Football Cleat,Apparel,Men's Footwear,129.99,102.86,1,Supplier 01,A,X,AX,Yes,33,794191.41,0.054,1 - High demand (fast-moving)
+172,Nike Women's Tempo Shorts,Footwear,Cardio Equipment,30.0,23.36,2,Supplier 02,C,X,CX,Yes,28,8589.81,0.381,2 - Medium demand
+191,Nike Men's Free 5.0+ Running Shoe,Footwear,Cardio Equipment,99.99,79.59,2,Supplier 02,A,X,AX,Yes,33,1013397.76,0.082,1 - High demand (fast-moving)
+203,GoPro HERO3+ Black Edition Camera,Footwear,Strength Training,399.99,354.88,2,Supplier 02,B,X,BX,No,1,136273.92,0.0,5 - New product (< 6 months)
+208,SOLE E35 Elliptical,Footwear,Strength Training,1999.99,1825.0,2,Supplier 02,B,X,BX,No,1,131400.0,0.0,5 - New product (< 6 months)
+216,Yakima DoubleDown Ace Hitch Mount 4-Bike Rack,Footwear,Strength Training,189.0,152.93,2,Supplier 02,B,Y,BY,Yes,6,18963.32,0.67,4 - Slow-moving
+226,Bowflex SelectTech 1090 Dumbbells,Footwear,Fitness Accessories,599.99,398.11,2,Supplier 02,B,X,BX,No,1,33441.24,0.0,5 - New product (< 6 months)
+235,Under Armour Hustle Storm Medium Duffle Bag,Footwear,Fitness Accessories,34.99,26.38,2,Supplier 02,C,X,CX,Yes,28,9202.85,0.405,3 - Low demand
+249,Under Armour Women's Micro G Skulpt Running S,Footwear,Boxing & MMA,54.97,44.34,2,Supplier 02,C,X,CX,Yes,28,15278.3,0.358,3 - Low demand
+251,Brooks Women's Ghost 6 Running Shoe,Footwear,Boxing & MMA,89.99,68.13,2,Supplier 02,B,X,BX,Yes,6,28205.82,0.474,1 - High demand (fast-moving)
+258,Nike Women's Free 5.0 TR FIT PRT 4 Training S,Footwear,Boxing & MMA,94.99,77.1,2,Supplier 02,B,X,BX,Yes,6,30685.8,0.478,1 - High demand (fast-moving)
+273,Under Armour Kids' Mercenary Slide,Footwear,Electronics,27.99,22.29,2,Supplier 02,C,X,CX,Yes,28,7250.62,0.349,4 - Slow-moving
+276,Under Armour Women's Ignite Slide,Footwear,Electronics,31.99,24.75,2,Supplier 02,C,X,CX,Yes,28,9217.61,0.448,2 - Medium demand
+278,Under Armour Men's Compression EV SL Slide,Footwear,Electronics,44.99,35.83,2,Supplier 02,C,X,CX,Yes,28,11900.68,0.317,3 - Low demand
+282,Under Armour Women's Ignite PIP VI Slide,Footwear,Electronics,31.99,26.64,2,Supplier 02,C,X,CX,Yes,28,9282.14,0.359,3 - Low demand
+359,Nike Men's Free TR 5.0 TB Training Shoe,Footwear,As Seen on  TV!,99.99,82.76,2,Supplier 02,B,Y,BY,Yes,6,32938.48,0.59,1 - High demand (fast-moving)
+502,Nike Men's Dri-FIT Victory Golf Polo,Golf,Women's Apparel,50.0,39.39,3,Supplier 03,A,X,AX,Yes,33,861624.02,0.057,1 - High demand (fast-moving)
+564,Nike Men's Deutschland Weltmeister Winners Bl,Golf,Girls' Apparel,30.0,23.74,3,Supplier 03,C,X,CX,Yes,28,8637.97,0.396,2 - Medium demand
+565,adidas Youth Germany Black/Red Away Match Soc,Golf,Girls' Apparel,70.0,54.84,3,Supplier 03,B,X,BX,Yes,28,21317.09,0.295,1 - High demand (fast-moving)
+567,adidas Men's Germany Black Crest Away Tee,Golf,Girls' Apparel,25.0,19.29,3,Supplier 03,C,X,CX,Yes,28,6770.79,0.347,3 - Low demand
+572,TYR Boys' Team Digi Jammer,Golf,Girls' Apparel,39.99,30.81,3,Supplier 03,C,X,CX,Yes,28,11078.4,0.337,3 - Low demand
+625,Nike Men's Kobe IX Elite Low Basketball Shoe,Golf,Shop By Sport,199.99,164.34,3,Supplier 03,B,Y,BY,Yes,6,19392.12,0.735,4 - Slow-moving
+627,Under Armour Girls' Toddler Spine Surge Runni,Golf,Shop By Sport,39.99,31.94,3,Supplier 03,A,X,AX,Yes,33,352559.53,0.068,1 - High demand (fast-moving)
+642,Columbia Men's PFG Anchor Tough T-Shirt,Golf,Shop By Sport,30.0,24.49,3,Supplier 03,C,X,CX,Yes,28,9341.19,0.362,2 - Medium demand
+957,Diamondback Women's Serene Classic Comfort Bi,Fan Shop,Camping & Hiking,299.98,238.39,4,Supplier 04,A,X,AX,Yes,33,1139244.14,0.043,1 - High demand (fast-moving)
+977,ENO Atlas Hammock Straps,Fan Shop,Hunting & Shooting,29.99,24.65,4,Supplier 04,C,X,CX,Yes,28,10194.54,0.318,1 - High demand (fast-moving)
+981,The North Face Women's Recon Backpack,Fan Shop,Hunting & Shooting,99.0,72.91,4,Supplier 04,B,X,BX,Yes,6,25081.04,0.447,3 - Low demand
+982,insta-bed Neverflat Air Mattress,Fan Shop,Hunting & Shooting,149.99,115.12,4,Supplier 04,C,Y,CY,Yes,6,13353.92,0.591,4 - Slow-moving
+1004,Field & Stream Sportsman 16 Gun Fire Safe,Fan Shop,Fishing,399.98,315.35,4,Supplier 04,A,X,AX,Yes,33,1901273.82,0.046,1 - High demand (fast-moving)
+1014,O'Brien Men's Neoprene Life Vest,Fan Shop,Indoor/Outdoor Games,49.98,39.46,4,Supplier 04,A,X,AX,Yes,33,793002.51,0.062,1 - High demand (fast-moving)
+1059,Pelican Maverick 100X Kayak,Fan Shop,Water Sports,349.99,286.39,4,Supplier 04,A,X,AX,No,1,137467.2,0.0,5 - New product (< 6 months)
+1073,Pelican Sunstream 100 Kayak,Fan Shop,Water Sports,199.99,158.95,4,Supplier 04,A,X,AX,Yes,33,856307.0,0.058,1 - High demand (fast-moving)
+19,Nike Men's Fingertrap Max Training Shoe,Fitness,Soccer,124.99,104.33,5,Supplier 05,C,Y,CY,Yes,6,13145.58,0.574,4 - Slow-moving
+24,Elevation Training Mask 2.0,Fitness,Soccer,79.99,57.84,5,Supplier 05,B,Y,BY,Yes,6,26606.4,0.617,1 - High demand (fast-moving)
+35,adidas Brazuca 2014 Official Match Ball,Fitness,Baseball & Softball,159.99,119.11,5,Supplier 05,C,X,CX,Yes,6,14769.64,0.457,4 - Slow-moving
+37,adidas Kids' F5 Messi FG Soccer Cleat,Fitness,Baseball & Softball,34.99,28.01,5,Supplier 05,C,X,CX,Yes,28,8883.17,0.417,4 - Slow-moving
+44,adidas Men's F10 Messi TRX FG Soccer Cleat,Fitness,Baseball & Softball,59.99,44.76,5,Supplier 05,C,X,CX,Yes,28,17494.77,0.35,1 - High demand (fast-moving)
+58,Diamondback Boys' Insight 24 Performance Hybr,Fitness,Basketball,299.99,205.64,5,Supplier 05,B,X,BX,No,1,69095.04,0.0,5 - New product (< 6 months)
+60,SOLE E25 Elliptical,Fitness,Basketball,999.99,958.45,5,Supplier 05,B,X,BX,No,1,23002.8,0.0,5 - New product (< 6 months)
+61,Diamondback Girls' Clarity 24 Hybrid Bike 201,Fitness,Basketball,299.99,254.52,5,Supplier 05,B,X,BX,No,1,79410.24,0.0,5 - New product (< 6 months)
+78,Nike Kids' Grade School KD VI Basketball Shoe,Fitness,Lacrosse,99.99,80.18,5,Supplier 05,B,X,BX,Yes,6,29025.16,0.461,3 - Low demand
+93,Under Armour Men's Tech II T-Shirt,Fitness,Lacrosse,24.99,19.55,5,Supplier 05,C,X,CX,Yes,28,6677.72,0.338,3 - Low demand
+116,Nike Men's Comfort 2 Slide,Fitness,Tennis & Racquet,44.99,34.19,5,Supplier 05,C,X,CX,Yes,28,13978.83,0.288,1 - High demand (fast-moving)
+127,Stiga Master Series ST3100 Competition Indoor,Fitness,Hockey,329.99,251.17,5,Supplier 05,B,X,BX,No,1,75351.0,0.0,5 - New product (< 6 months)
+134,Nike Women's Legend V-Neck T-Shirt,Fitness,Hockey,25.0,19.03,5,Supplier 05,C,X,CX,Yes,28,6263.59,0.349,3 - Low demand
+135,Nike Dri-FIT Crew Sock 6 Pack,Fitness,Hockey,22.0,17.32,5,Supplier 05,C,X,CX,Yes,28,6294.58,0.394,2 - Medium demand
+295,Fitbit The One Wireless Activity & Sleep Trac,Outdoors,Kids' Golf Clubs,99.95,78.64,6,Supplier 06,B,Y,BY,Yes,6,28153.12,0.505,3 - Low demand
+303,Garmin Forerunner 910XT GPS Watch,Outdoors,Kids' Golf Clubs,399.99,345.57,6,Supplier 06,B,X,BX,No,1,136845.72,0.0,5 - New product (< 6 months)
+305,Mio ALPHA Heart Rate Monitor/Sport Watch,Outdoors,Kids' Golf Clubs,199.0,160.19,6,Supplier 06,B,Y,BY,Yes,6,20824.7,0.5,4 - Slow-moving
+306,Polar FT4 Heart Rate Monitor,Outdoors,Kids' Golf Clubs,89.99,65.18,6,Supplier 06,B,Y,BY,Yes,6,24246.96,0.661,2 - Medium demand
+311,Polar Loop Activity Tracker,Outdoors,Kids' Golf Clubs,109.95,93.1,6,Supplier 06,C,X,CX,Yes,6,8937.6,0.468,4 - Slow-moving
+607,Garmin Approach S3 Golf GPS Watch,Outdoors,Trade-In,249.99,195.08,6,Supplier 06,B,Y,BY,Yes,6,28871.84,0.646,4 - Slow-moving
+646,Merrell Women's Grassbow Sport Hiking Shoe,Outdoors,Men's Golf Clubs,99.99,81.38,6,Supplier 06,B,Y,BY,Yes,6,33691.32,0.509,1 - High demand (fast-moving)
+647,Merrell Women's Siren Mid Waterproof Hiking B,Outdoors,Men's Golf Clubs,134.99,103.16,6,Supplier 06,C,Y,CY,Yes,6,13823.44,0.697,4 - Slow-moving
+652,Merrell Women's Grassbow Sport Waterproof Hik,Outdoors,Men's Golf Clubs,129.99,102.69,6,Supplier 06,C,Y,CY,Yes,6,11090.52,0.592,4 - Slow-moving
+666,Merrell Men's All Out Flash Trail Running Sho,Outdoors,Men's Golf Clubs,109.99,81.98,6,Supplier 06,C,Y,CY,Yes,6,13608.68,0.559,4 - Slow-moving
+671,Cleveland Golf Collegiate My Custom Wedge 588,Outdoors,Women's Golf Clubs,209.99,170.36,6,Supplier 06,B,Y,BY,Yes,6,21124.64,0.546,4 - Slow-moving
+677,TaylorMade White Smoke IN-12 Putter,Outdoors,Women's Golf Clubs,99.99,76.08,6,Supplier 06,B,Y,BY,Yes,6,28149.6,0.56,2 - Medium demand
+691,MDGolf Pittsburgh Penguins Putter,Outdoors,Women's Golf Clubs,79.99,58.39,6,Supplier 06,C,Y,CY,No,5,18497.95,0.542,5 - New product (< 6 months)
+703,Top Flite Women's 2014 XL Hybrid,Outdoors,Golf Apparel,19.99,15.85,6,Supplier 06,C,X,CX,Yes,28,5875.82,0.322,2 - Medium demand
+705,Cleveland Golf Women's 588 RTX CB Satin Chrom,Outdoors,Golf Apparel,119.99,103.01,6,Supplier 06,C,X,CX,Yes,6,14009.36,0.495,4 - Slow-moving
+715,TaylorMade Women's RBZ SL Rescue,Outdoors,Golf Apparel,129.99,97.63,6,Supplier 06,C,Y,CY,Yes,6,12691.9,0.73,4 - Slow-moving
+724,LIJA Women's Mid-Length Panel Golf Shorts,Outdoors,Golf Shoes,100.0,76.53,6,Supplier 06,B,Y,BY,Yes,6,33673.2,0.531,1 - High demand (fast-moving)
+725,LIJA Women's Button Golf Dress,Outdoors,Golf Shoes,108.0,81.66,6,Supplier 06,C,Y,CY,Yes,6,11759.04,0.535,4 - Slow-moving
+728,LIJA Women's Eyelet Sleeveless Golf Polo,Outdoors,Golf Shoes,65.0,51.26,6,Supplier 06,B,X,BX,Yes,28,19837.62,0.337,1 - High demand (fast-moving)
+730,LIJA Women's Argyle Golf Polo,Outdoors,Golf Shoes,80.0,63.68,6,Supplier 06,B,Y,BY,Yes,6,24071.04,0.606,2 - Medium demand
+743,Ogio Race Golf Shoes,Outdoors,Golf Bags & Carts,169.99,124.49,6,Supplier 06,C,X,CX,No,5,18225.34,0.443,5 - New product (< 6 months)
+768,Titleist Club Glove Travel Cover,Outdoors,Golf Gloves,299.99,229.95,6,Supplier 06,B,X,BX,No,1,91060.2,0.0,5 - New product (< 6 months)
+771,Clicgear Rovic Cooler Bag,Outdoors,Golf Gloves,39.99,32.47,6,Supplier 06,C,X,CX,Yes,28,11508.3,0.373,3 - Low demand
+773,Titleist Small Wheeled Travel Cover,Outdoors,Golf Gloves,249.99,195.81,6,Supplier 06,B,Y,BY,Yes,6,19972.62,0.53,4 - Slow-moving
+775,Clicgear 8.0 Shoe Brush,Outdoors,Golf Gloves,9.99,8.02,6,Supplier 06,C,X,CX,Yes,28,2904.39,0.329,2 - Medium demand
+777,Bag Boy M330 Push Cart,Outdoors,Golf Gloves,79.99,57.49,6,Supplier 06,B,Y,BY,Yes,6,23340.94,0.681,1 - High demand (fast-moving)
+778,Bag Boy Beverage Holder,Outdoors,Golf Gloves,24.99,18.61,6,Supplier 06,C,X,CX,Yes,28,6436.4,0.33,3 - Low demand
+786,TaylorMade 2014 Purelite Stand Bag,Outdoors,Golf Gloves,179.99,140.57,6,Supplier 06,C,Y,CY,Yes,6,17711.82,0.521,4 - Slow-moving
+792,Hirzl Men's Hybrid Golf Glove,Outdoors,Golf Balls,14.99,12.15,6,Supplier 06,C,X,CX,Yes,28,4301.1,0.307,3 - Low demand
+793,Hirzl Women's Hybrid Golf Glove,Outdoors,Golf Balls,14.99,12.29,6,Supplier 06,C,X,CX,Yes,28,4403.33,0.405,3 - Low demand
+797,Hirzl Women's Soffft Flex Golf Glove,Outdoors,Golf Balls,17.99,14.75,6,Supplier 06,C,X,CX,Yes,28,5404.82,0.384,2 - Medium demand
+804,Glove It Women's Imperial Golf Glove,Outdoors,Golf Balls,19.99,15.78,6,Supplier 06,C,X,CX,Yes,28,6086.57,0.362,2 - Medium demand
+810,Glove It Women's Mod Oval Golf Glove,Outdoors,Golf Balls,19.99,15.0,6,Supplier 06,C,X,CX,Yes,28,4770.0,0.345,4 - Slow-moving
+818,Titleist Pro V1x Golf Balls,Outdoors,Electronics,47.99,39.1,6,Supplier 06,C,X,CX,Yes,28,14226.81,0.308,2 - Medium demand
+821,Titleist Pro V1 High Numbers Personalized Gol,Outdoors,Electronics,51.99,39.16,6,Supplier 06,C,X,CX,Yes,28,13761.94,0.332,3 - Low demand
+822,Titleist Pro V1x High Numbers Golf Balls,Outdoors,Electronics,47.99,37.43,6,Supplier 06,C,X,CX,Yes,28,12464.19,0.305,3 - Low demand
+823,Titleist Pro V1x High Numbers Personalized Go,Outdoors,Electronics,51.99,39.78,6,Supplier 06,C,X,CX,Yes,28,14934.55,0.401,2 - Medium demand
+825,Bridgestone e6 Straight Distance NFL Tennesse,Outdoors,Electronics,31.99,25.83,6,Supplier 06,C,X,CX,Yes,28,8413.2,0.366,3 - Low demand
+828,Bridgestone e6 Straight Distance NFL San Dieg,Outdoors,Electronics,31.99,26.49,6,Supplier 06,C,X,CX,Yes,28,9945.1,0.294,2 - Medium demand
+835,Bridgestone e6 Straight Distance NFL Carolina,Outdoors,Electronics,31.99,24.92,6,Supplier 06,C,X,CX,Yes,28,9473.16,0.378,2 - Medium demand
+845,Garmin Approach S4 Golf GPS Watch,Outdoors,Kids' Golf Clubs,299.99,238.8,6,Supplier 06,B,X,BX,No,1,88833.6,0.0,5 - New product (< 6 months)
+858,GolfBuddy VT3 GPS Watch,Outdoors,Kids' Golf Clubs,199.99,169.27,6,Supplier 06,B,Y,BY,Yes,6,18958.24,0.51,4 - Slow-moving
+860,Bushnell Pro X7 Jolt Slope Rangefinder,Outdoors,Kids' Golf Clubs,599.99,481.76,6,Supplier 06,B,X,BX,No,1,23124.48,0.0,5 - New product (< 6 months)
+885,Team Golf St. Louis Cardinals Putter Grip,Outdoors,Accessories,24.99,19.69,6,Supplier 06,C,X,CX,Yes,28,7763.49,0.335,1 - High demand (fast-moving)
+886,Team Golf San Francisco Giants Putter Grip,Outdoors,Accessories,24.99,19.23,6,Supplier 06,C,X,CX,Yes,28,6807.42,0.341,3 - Low demand
+893,Team Golf Pittsburgh Steelers Putter Grip,Outdoors,Accessories,24.99,18.89,6,Supplier 06,C,X,CX,Yes,28,7091.85,0.339,2 - Medium demand
+897,Team Golf New England Patriots Putter Grip,Outdoors,Accessories,24.99,19.27,6,Supplier 06,C,X,CX,Yes,28,6491.24,0.445,3 - Low demand
+905,Team Golf Texas Longhorns Putter Grip,Outdoors,Accessories,24.99,18.95,6,Supplier 06,C,X,CX,Yes,28,6870.73,0.284,2 - Medium demand
+906,Team Golf Tennessee Volunteers Putter Grip,Outdoors,Accessories,24.99,19.77,6,Supplier 06,C,X,CX,Yes,28,7379.86,0.347,2 - Medium demand
+917,Glove It Women's Mod Oval 3-Zip Carry All Gol,Outdoors,Trade-In,21.99,17.26,6,Supplier 06,C,X,CX,Yes,28,6620.44,0.404,2 - Medium demand
+924,Glove It Urban Brick Golf Towel,Outdoors,Trade-In,15.99,12.64,6,Supplier 06,C,X,CX,Yes,28,4517.9,0.388,3 - Low demand
+926,Glove It Imperial Golf Towel,Outdoors,Trade-In,15.99,12.64,6,Supplier 06,C,X,CX,Yes,28,4761.67,0.374,2 - Medium demand

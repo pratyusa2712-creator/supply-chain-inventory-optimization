@@ -1,0 +1,52 @@
+/// SYNTHETIC warehouses (each serves the real markets listed).
+table dim_warehouse
+	lineageTag: 68456a6f-c51a-5841-bff5-c657029abf2d
+
+	column warehouse_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 4c2b62a9-2696-5568-a113-45a499e41474
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_name
+		dataType: string
+		lineageTag: 7292a4c9-e71e-5a1f-912d-24f8748b18a9
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = User
+
+	column location
+		dataType: string
+		lineageTag: 607cf061-6d58-5a8b-a625-35c574ea630f
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = User
+
+	column customers_served
+		dataType: string
+		lineageTag: b1446ec9-1bc1-5941-ad62-6c4ff79eb391
+		summarizeBy: none
+		sourceColumn: customers_served
+
+		annotation SummarizationSetBy = User
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_warehouse.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"warehouse_id", Int64.Type}, {"warehouse_name", type text}, {"location", type text}, {"customers_served", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

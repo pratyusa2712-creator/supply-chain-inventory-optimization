@@ -1,0 +1,127 @@
+/// Calendar for the analysis window (Jan 2015 - Sep 2017).
+table dim_date
+	lineageTag: 43289704-204a-5587-8c54-e8e24e1ce8a6
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: cf2ff68a-5c7c-5100-9ed8-e3a8dde83040
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f12956ac-ca3d-5f9a-adb2-695401049e18
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59f213e9-9669-5808-a792-106a835d67b0
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column quarter_label
+		dataType: string
+		lineageTag: cd05ff0a-7bd4-5fe8-8639-c020eb0beeba
+		summarizeBy: none
+		sourceColumn: quarter_label
+		sortByColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c15fcca-2d8c-54bb-9008-446704267cc5
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_short
+		dataType: string
+		lineageTag: b14d23e1-aa45-554d-b86d-4cfe24a27db4
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_label
+		dataType: string
+		lineageTag: e0b16997-4619-545a-bda5-f65ed6c0dfca
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_sort
+
+		annotation SummarizationSetBy = User
+
+	column month_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35d420ad-10eb-515d-ba2a-a48c7f99d777
+		summarizeBy: none
+		sourceColumn: month_sort
+
+		annotation SummarizationSetBy = User
+
+	column day_of_week
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b8fda0c6-d147-5a7e-9043-43fabb685201
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = User
+
+	column day_short
+		dataType: string
+		lineageTag: 82bbc468-c77b-537f-ac90-1beb608b4508
+		summarizeBy: none
+		sourceColumn: day_short
+		sortByColumn: day_of_week
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: ca6032fd-96d3-5598-9d03-a5f8c599efd6
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"quarter_label", type text}, {"month_number", Int64.Type}, {"month_short", type text}, {"month_label", type text}, {"month_sort", Int64.Type}, {"day_of_week", Int64.Type}, {"day_short", type text}}, "en-US"),
+				    Added0 = Table.AddColumn(Typed, "month_start", each Date.StartOfMonth([date]), type date)
+				in
+				    Added0
+
+	annotation PBI_ResultType = Table
+

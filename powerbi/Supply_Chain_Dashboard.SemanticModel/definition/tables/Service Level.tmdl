@@ -1,0 +1,35 @@
+/// Cycle service level and its z-score.
+table 'Service Level'
+	lineageTag: b81ca135-3b2a-593a-b229-615ac8b58e42
+
+	column 'Service Level'
+		lineageTag: 445181be-28c2-58aa-a45e-e1406b216c43
+		summarizeBy: none
+		sourceColumn: [Service Level]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = User
+
+	column Z
+		formatString: 0.00
+		lineageTag: 2b131284-59ad-54a6-b6e9-36ebcb70180e
+		summarizeBy: none
+		sourceColumn: [Z]
+
+		annotation SummarizationSetBy = User
+
+	column Sort
+		isHidden
+		formatString: 0
+		lineageTag: 1b9dbb13-a689-5419-9c0e-bee98edd9366
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Service Level' = calculated
+		mode: import
+		source = DATATABLE("Service Level", STRING, "Z", DOUBLE, "Sort", INTEGER, {{"90%", 1.28, 1}, {"95%", 1.65, 2}, {"98%", 2.05, 3}, {"99%", 2.33, 4}})
+
+	annotation PBI_Id = 3f71c5237bec54308173d5a6f1eb4ea0
+
